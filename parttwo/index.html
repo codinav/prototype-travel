@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Travel Platform - Wireframe</title>
+    <style>
+        /* Responsive Web Design Base */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f0f2f5; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; background: #fff; min-height: 100vh; display: flex; flex-direction: column; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        
+        /* Header & Navigation */
+        header { background: #2c3e50; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-size: 24px; font-weight: bold; }
+        .nav-menu { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 10px; }
+        .nav-menu button { background: #34495e; color: white; border: 1px solid #1abc9c; padding: 8px 12px; cursor: pointer; font-size: 13px; border-radius: 3px; }
+        .nav-menu button:hover, .nav-menu button.active-tab { background: #1abc9c; }
+        .admin-btn { background: #e74c3c !important; border-color: #c0392b !important; }
+
+        /* Main Content Area */
+        main { padding: 20px; flex-grow: 1; }
+        .page-view { display: none; animation: fadeIn 0.3s; }
+        .page-view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Reusable UI Components */
+        .section-box { border: 2px dashed #bdc3c7; background: #f9fbfd; padding: 20px; margin-bottom: 20px; border-radius: 5px; }
+        .section-title { margin-top: 0; color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 10px; }
+        .grid-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        .card { border: 1px solid #ccc; background: white; padding: 15px; text-align: center; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .action-btn { background: #3498db; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 3px; margin-top: 10px; font-size: 12px; }
+        .action-btn:hover { background: #2980b9; }
+        .ad-slot { background: #f1c40f; border: 1px dashed #d35400; padding: 10px; text-align: center; font-weight: bold; margin: 10px 0; }
+        
+        /* Two Column Layout */
+        .two-col { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
+
+        /* Footer */
+        footer { background: #34495e; color: white; padding: 20px; text-align: center; font-size: 12px; }
+        .footer-links { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 10px; }
+        .footer-links a { color: #1abc9c; text-decoration: none; cursor: pointer; }
+
+        /* Admin Dashboard Styles */
+        .admin-sidebar { background: #2c3e50; color: white; padding: 15px; border-radius: 5px; }
+        .admin-menu li { list-style: none; padding: 10px 0; border-bottom: 1px solid #34495e; cursor: pointer; }
+        .admin-menu li:hover { color: #1abc9c; }
+        .metric-card { background: #ecf0f1; padding: 15px; text-align: center; font-size: 18px; font-weight: bold; border-radius: 5px;}
+
+        /* Modal / Popup */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-content { background: white; padding: 30px; max-width: 500px; border-radius: 5px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="logo">Travel Explorer</div>
+        <div><input type="text" placeholder="Keyword Search..." style="padding: 5px;"><button class="action-btn" style="margin: 0 0 0 5px;">Search</button></div>
+        <div class="nav-menu">
+            <button onclick="switchView('home')" class="active-tab" id="btn-home">Home</button>
+            <button onclick="switchView('destination')" id="btn-destination">Destination Guide</button>
+            <button onclick="switchView('trip')" id="btn-trip">Go For A Trip</button>
+            <button onclick="switchView('packages')" id="btn-packages">Check Packages</button>
+            <button onclick="switchView('picks')" id="btn-picks">Our Picks</button>
+            <button onclick="switchView('gallery')" id="btn-gallery">Gallery</button>
+            <button onclick="switchView('shop')" id="btn-shop">Shop</button>
+            <button onclick="switchView('contact')" id="btn-contact">Contact</button>
+            <button onclick="switchView('admin')" class="admin-btn" id="btn-admin">⚙️ Admin CMS</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="home" class="page-view active">
+            <div class="section-box">
+                <h3 class="section-title">Media Showcase (Home Hero)</h3>
+                <p>Videos (upto 50) and images (upto 50). Auto-play and enlarge on hover.</p>
+                <div class="grid-layout">
+                    <div class="card" style="background: #e0e0e0; height: 100px;">Video 1</div>
+                    <div class="card" style="background: #e0e0e0; height: 100px;">Image 1</div>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <div class="section-box">
+                        <h3 class="section-title">Featured Locations</h3>
+                        <div class="grid-layout">
+                            <div class="card"><h4>Location 1</h4><p>Little caption</p><button class="action-btn">Read More</button></div>
+                            <div class="card"><h4>Location 2</h4><p>Little caption</p><button class="action-btn">Read More</button></div>
+                        </div>
+                        <p><em>* Displays up to 12 locations in digest form</em></p>
+                    </div>
+
+                    <div class="section-box">
+                        <h3 class="section-title">Travel Highlights & Experiences</h3>
+                        <p>Displays up to 12 highlights in digest form.</p>
+                    </div>
+
+                    <div class="section-box">
+                        <h3 class="section-title">Announcements</h3>
+                        <p>Displays up to 20 new announcements in digest form.</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="section-box">
+                        <h3 class="section-title">Advertisements</h3>
+                        <div class="ad-slot">Google Ad-sense 1</div>
+                        <div class="ad-slot">Sponsored Package Affiliate Link</div>
+                        <p><em>* Upto 10 Google Ads, Upto 20 Sponsored/Affiliate Links</em></p>
+                    </div>
+                    <div class="section-box">
+                        <h3 class="section-title">Ask for guidance</h3>
+                        <button class="action-btn" style="width: 100%;">Connect via Email / Form</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="destination" class="page-view">
+            <h2>Destination Guide & Blog</h2>
+            <div class="section-box">
+                <h3 class="section-title">Step 1: Categories</h3>
+                <div class="grid-layout">
+                    <div class="card" onclick="alert('Proceeding to Step 2: Listing Page')">Popular Destinations</div>
+                    <div class="card">Beach Destinations</div>
+                    <div class="card">Mountains & Hills</div>
+                    <div class="card">Island Destinations</div>
+                    <div class="card">Water sports</div>
+                    <div class="card">Trek Destinations</div>
+                    <div class="card">Waterfalls</div>
+                    <div class="card">Hidden Gems</div>
+                </div>
+                <p><em>* Provision to add upto 100 options total, supporting up to 450 destinations grouped/sub-grouped.</em></p>
+            </div>
+
+            <div class="section-box">
+                <h3 class="section-title">Step 2 & 3: Destination Listing & Details</h3>
+                <div class="card" style="text-align: left;">
+                    <h4>Destination Digest Name</h4>
+                    <ul>
+                        <li>Season wise visit expectation</li>
+                        <li>Options to reach / Stay options</li>
+                        <li>Activities to do / Landmarks</li>
+                    </ul>
+                    <button class="action-btn">Read more about destination (Step 3)</button>
+                    <button class="action-btn" style="background: #27ae60;" onclick="switchView('trip')">Go For A Trip</button>
+                    <hr>
+                    <div class="ad-slot">Upto 20 Google Ad-sense slots & Media blocks per page</div>
+                </div>
+            </div>
+
+            <div class="section-box">
+                <h3 class="section-title">Blog Features</h3>
+                <p>Unlimited blogs. 4 layouts. Upto 5 videos, 20 images, 4 Google Ads per post.</p>
+                <button class="action-btn">Read Travel Story</button>
+            </div>
+        </div>
+
+        <div id="trip" class="page-view">
+            <h2>Go For A Trip Workflow</h2>
+            <div class="two-col">
+                <div>
+                    <div class="section-box">
+                        <h3 class="section-title">Step 1 to 4: Category to Packages</h3>
+                        <p>Visitor selects category -> destination -> arrives at Package Listing.</p>
+                        <div class="card" style="text-align: left;">
+                            <h4>Available Sponsored Packages (Step 4)</h4>
+                            <p>Only packages relevant to selected destination shown.</p>
+                            <ul>
+                                <li><a href="#" onclick="alert('Proceeding to Step 5: Highlights')">Mountain Adventure Package (Affiliate Link)</a></li>
+                                <li><a href="#">Luxury Resort Stay (Sponsor Link)</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="section-box">
+                        <h3 class="section-title">Step 5: Package Highlights</h3>
+                        <p>Details of the selected package.</p>
+                        <button class="action-btn" onclick="openLegalConsent()">Check out further (Triggers Step 6)</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="packages" class="page-view">
+            <h2>Check Packages (Single Page Directory)</h2>
+            <div class="section-box">
+                <p>List of all available packages including sponsored and affiliate service provider packages.</p>
+                <div class="grid-layout">
+                    <div class="card">Package A <br><button class="action-btn" onclick="openLegalConsent()">View</button></div>
+                    <div class="card">Package B <br><button class="action-btn" onclick="openLegalConsent()">View</button></div>
+                    <div class="card">Package C <br><button class="action-btn" onclick="openLegalConsent()">View</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="picks" class="page-view">
+            <h2>Our Picks</h2>
+            <div class="section-box">
+                <h3 class="section-title">Dropdown Selections</h3>
+                <select style="padding: 10px; width: 100%; max-width: 400px; margin-bottom: 20px;">
+                    <option>Select a category...</option>
+                    <option>Our List of Top Must-see places (20)</option>
+                    <option>Our Beach Selection (20)</option>
+                    <option>Our top hill destinations selection (20)</option>
+                    <option>Our top picks Waterfall destinations (20)</option>
+                </select>
+                <p>Directs to new landing pages with upto 4 ads and 4 sponsored packages.</p>
+            </div>
+        </div>
+
+        <div id="gallery" class="page-view">
+            <h2>Gallery</h2>
+            <div class="section-box">
+                <h3 class="section-title">Media Grid</h3>
+                <p>Upto 50 videos, 50 images. Auto-play / enlarge behaviors.</p>
+                <div class="grid-layout">
+                    <div class="card">Media Item</div>
+                    <div class="card">Media Item</div>
+                    <div class="card">Media Item</div>
+                    <div class="card">Media Item</div>
+                </div>
+                <div class="ad-slot">4 Google Ad-sense slots</div>
+            </div>
+        </div>
+
+        <div id="shop" class="page-view">
+            <h2>Shop (Travel Media)</h2>
+            <div class="two-col">
+                <div class="section-box">
+                    <h3 class="section-title">Media Selection</h3>
+                    <p>Upto 50 videos / images of places travelled with unique serial numbers.</p>
+                    <div class="grid-layout">
+                        <div class="card"><input type="checkbox"> Image #1001</div>
+                        <div class="card"><input type="checkbox"> Video #1002</div>
+                        <div class="card"><input type="checkbox"> Image #1003</div>
+                    </div>
+                </div>
+                <div class="section-box" style="background: #e8f8f5;">
+                    <h3 class="section-title">Seek Quote Table</h3>
+                    <p>Selected Items: #1001, #1002</p>
+                    <button class="action-btn" onclick="document.getElementById('quote-form').style.display='block'">Seek Quote</button>
+                    
+                    <div id="quote-form" style="display:none; margin-top: 15px;">
+                        <input type="text" placeholder="Name" style="width: 90%; margin-bottom: 5px; padding: 5px;">
+                        <input type="email" placeholder="Email" style="width: 90%; margin-bottom: 5px; padding: 5px;">
+                        <input type="text" placeholder="Contact Detail" style="width: 90%; margin-bottom: 10px; padding: 5px;">
+                        <button class="action-btn" style="background:#27ae60;">Submit Details</button>
+                        <p style="font-size: 10px; color: #7f8c8d;">Detail sent to designated email id (offline process).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="page-view">
+            <h2>Contact</h2>
+            <div class="section-box" style="max-width: 500px; margin: 0 auto;">
+                <h3 class="section-title">Get in Touch</h3>
+                <p>Form configured to designated email id.</p>
+                <input type="text" placeholder="Your Name" style="width: 95%; margin-bottom: 10px; padding: 10px;">
+                <input type="email" placeholder="Your Email" style="width: 95%; margin-bottom: 10px; padding: 10px;">
+                <textarea placeholder="Your Message" style="width: 95%; height: 100px; margin-bottom: 10px; padding: 10px;"></textarea>
+                <button class="action-btn" style="width: 100%;">Send Message</button>
+            </div>
+        </div>
+
+        <div id="admin" class="page-view">
+            <h2 style="color: #c0392b;">⚙️ Backend / Admin Control Panel</h2>
+            <div class="two-col">
+                <div class="admin-sidebar">
+                    <ul class="admin-menu">
+                        <li>Dashboard Metrics</li>
+                        <li>Content Management System</li>
+                        <li>Page & Link Creator</li>
+                        <li>Media Upload Engine</li>
+                        <li>SEO & Schema Manager</li>
+                        <li>Security Settings</li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="section-box">
+                        <h3 class="section-title">Admin Dashboard - Metrics</h3>
+                        <div class="grid-layout">
+                            <div class="metric-card">Traffic<br><span style="color:#2980b9;">14,592</span></div>
+                            <div class="metric-card">Popular Posts<br><span style="color:#27ae60;">24</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="section-box">
+                        <h3 class="section-title">Content Management System (CMS)</h3>
+                        <p>Manage pages, content, videos, images, links, thumbnails.</p>
+                        <table style="width: 100%; text-align: left; border-collapse: collapse;">
+                            <tr style="border-bottom: 1px solid #ccc;">
+                                <th>Item Name</th>
+                                <th>Type</th>
+                                <th>Actions (Activate, Hide, Publish, Edit, Delete, Archive)</th>
+                            </tr>
+                            <tr>
+                                <td>Mountain Guide</td>
+                                <td>Page</td>
+                                <td>
+                                    <button class="action-btn">Edit</button>
+                                    <button class="action-btn" style="background:#f39c12;">Hide</button>
+                                    <button class="action-btn" style="background:#7f8c8d;">Archive</button>
+                                </td>
+                            </tr>
+                        </table>
+                        <br>
+                        <button class="action-btn" style="background:#27ae60;">+ Create New Page/Link/Upload</button>
+                    </div>
+
+                    <div class="section-box">
+                        <h3 class="section-title">System Features & SEO</h3>
+                        <ul>
+                            <li><strong>Copy Protection:</strong> Enabled (Prevents content copy & image/video download)</li>
+                            <li><strong>SEO Tools:</strong> Meta Titles, Descriptions, Schema Markup, Sitemap generation enabled.</li>
+                            <li><strong>Image Optimization:</strong> Auto-compression active.</li>
+                            <li><strong>Banner Management:</strong> Animations and banners active at different places.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a>About Me</a>
+            <a>Social Media</a>
+            <a>Privacy Policy</a>
+            <a>Legal Terms & Conditions</a>
+            <a>Website Usage Term</a>
+            <a>Cookies Policy</a>
+            <a>Copyright Statement</a>
+            <a>Disclaimer</a>
+            <a>Affiliate Disclosure</a>
+            <a>Other Compliance</a>
+            <a>FAQs</a>
+            <a>Latest Announcements</a>
+        </div>
+        <p>&copy; 2026 Travel Website. All content is copy protected.</p>
+    </footer>
+</div>
+
+<div class="modal-overlay" id="legal-modal">
+    <div class="modal-content">
+        <h3 style="color: #e74c3c;">Legal & Privacy Disclaimer (Step 6 / Step 3)</h3>
+        <p style="text-align: left; font-size: 14px; color: #555;">
+            By proceeding, you are agreeing to allow sharing of your personal details as required to third-party websites, sponsored package providers, affiliate marketing platforms, or advertiser contact forms. 
+        </p>
+        <div style="margin-top: 20px; display: flex; justify-content: space-around;">
+            <button class="action-btn" style="background: #27ae60; width: 40%;" onclick="alert('Proceeding to external platform (Step 7 / Step 4)'); closeLegalConsent();">Agree & Continue</button>
+            <button class="action-btn" style="background: #e74c3c; width: 40%;" onclick="closeLegalConsent()">Disagree (Stay on site)</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Tab switching logic
+    function switchView(viewId) {
+        // Hide all views
+        document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+        // Remove active class from all buttons
+        document.querySelectorAll('.nav-menu button').forEach(el => el.classList.remove('active-tab'));
+        
+        // Show target view and set button active
+        document.getElementById(viewId).classList.add('active');
+        document.getElementById('btn-' + viewId).classList.add('active-tab');
+    }
+
+    // Modal popup logic for Affiliate / Sponsored redirects
+    function openLegalConsent() {
+        document.getElementById('legal-modal').style.display = 'flex';
+    }
+    
+    function closeLegalConsent() {
+        document.getElementById('legal-modal').style.display = 'none';
+    }
+
+    // Disable Right-Click and Drag to simulate Copy Protection feature
+    document.addEventListener('contextmenu', event => event.preventDefault());
+    document.addEventListener('dragstart', event => event.preventDefault());
+</script>
+
+</body>
+</html>

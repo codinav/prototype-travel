@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Website Wireframe - Full Prototype</title>
+    <style>
+        body { font-family: Arial, sans-serif; color: #333; margin: 0; padding: 0; background-color: #f4f4f4; }
+        .container { max-width: 1200px; margin: 0 auto; background-color: #fff; padding: 20px; border: 1px solid #ccc; min-height: 100vh; }
+        .wireframe-box { border: 2px dashed #999; background-color: #e9e9e9; padding: 20px; margin-bottom: 20px; text-align: center; }
+        .header-nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 2px solid #333; padding-bottom: 10px; margin-bottom: 20px; gap: 10px; }
+        .nav-links button { font-size: 14px; color: #333; background: #ddd; border: 1px solid #999; padding: 5px 10px; cursor: pointer; }
+        .nav-links button:hover { background: #ccc; }
+        .grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 15px; }
+        .grid-item { border: 1px solid #666; background-color: #ddd; padding: 15px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 12px; }
+        .button { margin-top: 10px; padding: 5px 10px; background-color: #ccc; border: 1px solid #333; cursor: pointer; }
+        .page { display: none; }
+        .page.active { display: block; }
+        .sidebar-layout { display: grid; grid-template-columns: 3fr 1fr; gap: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-nav">
+        <h2>[LOGO]</h2>
+        <div class="nav-links">
+            <button onclick="showPage('dest-category')">Destination Guide</button>
+            <button onclick="showPage('dest-list')">Listing View</button>
+            <button onclick="showPage('dest-detail')">Detail View</button>
+            <button onclick="showPage('packages')">Packages</button>
+            <button onclick="showPage('blog')">Blog</button>
+            <button onclick="showPage('gallery')">Gallery</button>
+            <button onclick="showPage('shop')">Shop</button>
+            <button onclick="showPage('contact')">Contact</button>
+        </div>
+    </div>
+
+    <div id="dest-category" class="page active">
+        <h2>Destination Guide - Categories</h2>
+        <div class="grid-container">
+            <div class="grid-item">Popular Destinations [cite: 47]</div>
+            <div class="grid-item">Beach Destinations [cite: 48]</div>
+            <div class="grid-item">Mountains & Hills [cite: 49]</div>
+            <div class="grid-item">Island Destinations [cite: 50]</div>
+            <div class="grid-item">Water sports [cite: 51]</div>
+            <div class="grid-item">Trek Destinations [cite: 52]</div>
+            <div class="grid-item">Waterfalls [cite: 53]</div>
+            <div class="grid-item">Hidden Gems [cite: 53]</div>
+        </div>
+    </div>
+
+    <div id="dest-list" class="page">
+        <h2>Destination Listing</h2>
+        <p>List of all relevant Destinations under the selected category[cite: 54].</p>
+        <div class="wireframe-box" style="text-align: left;">
+            <h3>[Destination Digest Name]</h3>
+            <ul>
+                <li>Season wise visit expectation [cite: 55]</li>
+                <li>Options to reach [cite: 55]</li>
+                <li>Stay option type [cite: 55]</li>
+                <li>Activities to do [cite: 55]</li>
+            </ul>
+            <button class="button" onclick="showPage('dest-detail')">Read more about the destination [cite: 56]</button>
+            <button class="button" onclick="showPage('packages')">Go For A Trip [cite: 56]</button>
+        </div>
+    </div>
+
+    <div id="dest-detail" class="page">
+        <h2>Destination Detail Page</h2>
+        <div class="sidebar-layout">
+            <div>
+                <div class="wireframe-box" style="height: 200px;">
+                    <h3>[Detailed Content Area]</h3>
+                    <p>Detailed content about that respective Destination[cite: 59].</p>
+                </div>
+                <div class="wireframe-box">
+                    <h3>[Media Gallery]</h3>
+                    <p>Videos (upto twenty) and images (upto twenty)[cite: 89]. Auto-play and enlarge on hover[cite: 90, 91].</p>
+                </div>
+                <button class="button" onclick="showPage('packages')">Go For A Trip [cite: 60]</button>
+            </div>
+            <div>
+                <div class="wireframe-box" style="height: 300px;">
+                    <h3>[Advertisements]</h3>
+                    <p>Upto twenty Google Ad-sense advertisements[cite: 79]. Sponsored packages and Affiliate links[cite: 64].</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="packages" class="page">
+        <h2>Go For A Trip / Check Packages</h2>
+        <div class="wireframe-box">
+            <h3>[Available Packages List - Step 4]</h3>
+            <p>List of all available related and relevant sponsored advertisements, packages and affiliate service provider packages[cite: 113].</p>
+            <div class="grid-item" style="text-align: left; margin-bottom: 10px;">
+                <strong>Package Name (Embedded Hyperlink) [cite: 115]</strong><br>
+                <button class="button" onclick="alert('Proceeds to Step 5: Package Highlights')">View Details</button>
+            </div>
+        </div>
+        <div class="wireframe-box">
+            <h3>[Package Highlights - Step 5 & 6]</h3>
+            <p>Highlights of the package[cite: 116].</p>
+            <button class="button" onclick="alert('POPUP: Legal disclaimer regarding third-party website, sharing personal detail, etc. Options: Agree / Disagree [cite: 119]')">Check out further [cite: 118]</button>
+        </div>
+    </div>
+
+    <div id="blog" class="page">
+        <h2>Our Experience Blog</h2>
+        <div class="sidebar-layout">
+            <div>
+                <div class="wireframe-box" style="height: 200px;">
+                    <h3>[Travel Story and Experience] [cite: 83]</h3>
+                    <p>Four different layouts available[cite: 81].</p>
+                </div>
+                <div class="wireframe-box">
+                    <h3>[Blog Media]</h3>
+                    <p>Videos (upto five) and images (upto twenty)[cite: 86].</p>
+                </div>
+                <button class="button">Go For A Trip [cite: 85]</button>
+                <button class="button">Check Packages [cite: 85]</button>
+            </div>
+            <div>
+                <div class="wireframe-box" style="height: 200px;">
+                    <h3>[Advertisements]</h3>
+                    <p>Upto four Google Ad-sense advertisements[cite: 84].</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gallery" class="page">
+        <h2>Gallery</h2>
+        <div class="wireframe-box" style="height: 300px;">
+            <h3>[Media Grid]</h3>
+            <p>Videos (upto fifty) and images (upto fifty)[cite: 200].</p>
+            <p>Auto-play video on hover. Image enlarge on hover[cite: 202, 203].</p>
+        </div>
+        <div class="wireframe-box">
+            <p>Four Google Ad-sense advertisements[cite: 204].</p>
+        </div>
+    </div>
+
+    <div id="shop" class="page">
+        <h2>Shop</h2>
+        <div class="sidebar-layout">
+            <div>
+                <div class="wireframe-box">
+                    <h3>[Travel Media Grid]</h3>
+                    <p>Upto fifty videos of places I have travelled and upto fifty images[cite: 219].</p>
+                    <p>Unique serial number assigned to each[cite: 219].</p>
+                    <div class="grid-container">
+                        <div class="grid-item">Image #001 <input type="checkbox"></div>
+                        <div class="grid-item">Video #002 <input type="checkbox"></div>
+                        <div class="grid-item">Image #003 <input type="checkbox"></div>
+                        <div class="grid-item">Video #004 <input type="checkbox"></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="wireframe-box">
+                    <h3>[Quote Request]</h3>
+                    <p>Table of selected unique serial numbers[cite: 219].</p>
+                    <button class="button" onclick="alert('Expands seeking name, email and contact detail [cite: 219]')">Seek Quote [cite: 219]</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <h2>Contact</h2>
+        <div class="wireframe-box">
+            <h3>[Contact Form]</h3>
+            <p>Form configured to designated email id[cite: 218].</p>
+            <input type="text" placeholder="Name" style="width: 80%; margin: 5px; padding: 5px;"><br>
+            <input type="email" placeholder="Email" style="width: 80%; margin: 5px; padding: 5px;"><br>
+            <textarea placeholder="Message" style="width: 80%; height: 100px; margin: 5px; padding: 5px;"></textarea><br>
+            <button class="button">Submit</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function showPage(pageId) {
+        // Hide all pages
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+        
+        // Show selected page
+        document.getElementById(pageId).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
